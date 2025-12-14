@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AstroConnect - Create Event</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Design System -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "void-black": "#050505",
+                        "starlight-gold": "#D4AF37",
+                        "nebula-violet": "#4c1d95",
+                        "electric-teal": "#14b8a6",
+                        "glass-surface": "rgba(255, 255, 255, 0.05)",
+                        "glass-border": "rgba(255, 255, 255, 0.1)",
+                        "neon-blue": "#00f3ff",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Space Grotesk", "sans-serif"],
+                    },
+                    boxShadow: {
+                        "glow": "0 0 20px -5px rgba(212, 175, 55, 0.5)",
+                        "neon-glow": "0 0 15px -3px rgba(0, 243, 255, 0.6)",
+                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.5)",
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1');
+
+        body {
+            font-family: "Space Grotesk", sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        }
+
+        .nebula-glass {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nebula-glass::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(76, 29, 149, 0.15), rgba(20, 184, 166, 0.15));
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .input-glass {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .input-glass:focus-within {
+            border-color: #D4AF37;
+            box-shadow: 0 0 15px -3px rgba(212, 175, 55, 0.3);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        /* Checkbox/Radio Custom */
+        .custom-radio:checked + div {
+            border-color: #D4AF37;
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+        .custom-radio:checked + div .radio-dot {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-void-black text-white font-display antialiased selection:bg-starlight-gold selection:text-black overflow-x-hidden min-h-screen pb-24">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-void-black/80 backdrop-blur-md px-6 pt-8 pb-4 flex items-center justify-between border-b border-white/5">
+        <div class="flex items-center gap-4">
+            <a href="../profile_page/code.html" class="flex items-center justify-center w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 transition-colors text-white backdrop-blur-sm border border-white/5">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+            </a>
+            <h1 class="text-2xl font-bold tracking-tight text-white font-display">New Expedition</h1>
+        </div>
+        <button class="text-starlight-gold font-bold text-sm uppercase tracking-wide hover:text-white transition-colors">Drafts</button>
+    </header>
+
+    <!-- Main Form -->
+    <main class="px-6 py-6 flex flex-col gap-8">
+
+        <!-- Cover Photo Upload -->
+        <div class="space-y-3">
+            <label class="text-sm font-bold text-gray-400 uppercase tracking-wider block ml-1">Mission Cover</label>
+            <div class="relative w-full aspect-[16/9] rounded-[24px] overflow-hidden bg-white/5 border-2 border-dashed border-white/20 flex flex-col items-center justify-center group cursor-pointer hover:border-starlight-gold/50 transition-colors">
+                <input type="file" class="absolute inset-0 opacity-0 cursor-pointer z-10" />
+                <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-[32px] text-starlight-gold">add_a_photo</span>
+                </div>
+                <p class="text-sm text-gray-400 font-medium">Tap to upload starmap</p>
+            </div>
+
+            <!-- Gallery Grid Preview -->
+            <div class="grid grid-cols-4 gap-3">
+                <div class="aspect-square rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+                     <span class="material-symbols-outlined text-gray-600">image</span>
+                </div>
+                <div class="aspect-square rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+                     <span class="material-symbols-outlined text-gray-600">image</span>
+                </div>
+                <div class="aspect-square rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+                     <span class="material-symbols-outlined text-gray-600">image</span>
+                </div>
+                <div class="aspect-square rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+                     <span class="material-symbols-outlined text-gray-600">add</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Event Details Form -->
+        <form class="space-y-6" onsubmit="event.preventDefault();">
+
+            <!-- Event Name -->
+            <div class="group">
+                <label class="block text-xs font-bold text-starlight-gold/80 mb-2 ml-4 uppercase tracking-wider">Event Name</label>
+                <div class="input-glass rounded-2xl flex items-center px-4 h-14">
+                    <input class="bg-transparent border-none focus:ring-0 text-white placeholder-white/30 text-lg font-bold w-full h-full p-0 font-display" placeholder="e.g. Midnight Meteor Hike" type="text" />
+                </div>
+            </div>
+
+            <!-- Date & Time Row -->
+            <div class="grid grid-cols-2 gap-4">
+                <div class="group">
+                    <label class="block text-xs font-bold text-gray-400 mb-2 ml-4 uppercase tracking-wider">Date</label>
+                    <div class="input-glass rounded-2xl flex items-center px-4 h-14">
+                         <span class="material-symbols-outlined text-white/40 mr-2">calendar_today</span>
+                        <input class="bg-transparent border-none focus:ring-0 text-white placeholder-white/30 text-base w-full h-full p-0 font-body" placeholder="Select Date" type="date" />
+                    </div>
+                </div>
+                <div class="group">
+                    <label class="block text-xs font-bold text-gray-400 mb-2 ml-4 uppercase tracking-wider">Time</label>
+                    <div class="input-glass rounded-2xl flex items-center px-4 h-14">
+                         <span class="material-symbols-outlined text-white/40 mr-2">schedule</span>
+                        <input class="bg-transparent border-none focus:ring-0 text-white placeholder-white/30 text-base w-full h-full p-0 font-body" placeholder="Select Time" type="time" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="group">
+                <label class="block text-xs font-bold text-gray-400 mb-2 ml-4 uppercase tracking-wider">Coordinates</label>
+                <div class="input-glass rounded-2xl flex items-center px-4 h-14">
+                    <span class="material-symbols-outlined text-white/40 mr-2">pin_drop</span>
+                    <input class="bg-transparent border-none focus:ring-0 text-white placeholder-white/30 text-base w-full h-full p-0 font-body" placeholder="Add location or trail..." type="text" />
+                    <button type="button" class="text-starlight-gold">
+                        <span class="material-symbols-outlined">map</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="group">
+                <label class="block text-xs font-bold text-gray-400 mb-2 ml-4 uppercase tracking-wider">Mission Brief</label>
+                <div class="input-glass rounded-[24px] p-4">
+                    <textarea class="bg-transparent border-none focus:ring-0 text-white placeholder-white/30 text-base w-full h-32 p-0 font-body resize-none leading-relaxed" placeholder="Describe the activity, difficulty level, and equipment needed..."></textarea>
+                </div>
+            </div>
+
+            <!-- Privacy Toggle -->
+            <div class="nebula-glass rounded-2xl p-4 flex items-center justify-between border border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white">
+                        <span class="material-symbols-outlined">lock</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-white">Private Expedition</p>
+                        <p class="text-xs text-gray-400">Only visible to invited explorers</p>
+                    </div>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" value="" class="sr-only peer">
+                    <div class="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-starlight-gold"></div>
+                </label>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-4">
+                <button type="submit" class="w-full h-14 bg-gradient-to-r from-starlight-gold to-yellow-600 rounded-2xl flex items-center justify-center gap-2 text-black font-bold text-lg shadow-glow hover:scale-[1.02] active:scale-[0.98] transition-transform uppercase tracking-wide">
+                    <span>Launch Event</span>
+                    <span class="material-symbols-outlined text-[24px]">rocket_launch</span>
+                </button>
+            </div>
+
+        </form>
+    </main>
+
+</body>
+</html>

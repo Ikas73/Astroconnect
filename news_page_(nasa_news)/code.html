@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AstroConnect - NASA News</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Design System -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "void-black": "#050505",
+                        "starlight-gold": "#D4AF37",
+                        "nebula-violet": "#4c1d95",
+                        "electric-teal": "#14b8a6",
+                        "glass-surface": "rgba(255, 255, 255, 0.05)",
+                        "glass-border": "rgba(255, 255, 255, 0.1)",
+                        "neon-blue": "#00f3ff",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Space Grotesk", "sans-serif"],
+                    },
+                    boxShadow: {
+                        "glow": "0 0 20px -5px rgba(212, 175, 55, 0.5)",
+                        "neon-glow": "0 0 15px -3px rgba(0, 243, 255, 0.6)",
+                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.5)",
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1');
+
+        body {
+            font-family: "Space Grotesk", sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        }
+
+        .nebula-glass {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nebula-glass::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(76, 29, 149, 0.15), rgba(20, 184, 166, 0.15));
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-void-black text-white selection:bg-starlight-gold selection:text-black overflow-x-hidden min-h-screen pb-24">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-void-black/80 border-b border-white/5 pt-4">
+        <div class="flex items-center justify-between px-6 py-4">
+            <div class="flex items-center gap-4">
+                <a href="../public_home_(guest_feed)/code.html" class="flex items-center justify-center w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 transition-colors text-white backdrop-blur-sm border border-white/5">
+                    <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                </a>
+                <div>
+                    <h2 class="text-white text-2xl font-bold leading-tight font-display">Mission Updates</h2>
+                    <span class="text-xs text-electric-teal font-bold tracking-widest uppercase opacity-80 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-electric-teal animate-pulse"></span>
+                        Live Feed
+                    </span>
+                </div>
+            </div>
+            <button class="flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 active:scale-95 transition-transform hover:bg-white/10">
+                <span class="material-symbols-outlined text-white">filter_list</span>
+            </button>
+        </div>
+
+        <!-- Chips Row -->
+        <div class="flex gap-3 px-6 pb-6 overflow-x-auto no-scrollbar">
+            <button class="flex shrink-0 items-center justify-center h-9 px-5 rounded-full bg-starlight-gold text-black shadow-glow">
+                <span class="text-sm font-bold whitespace-nowrap">All</span>
+            </button>
+            <button class="flex shrink-0 items-center justify-center h-9 px-5 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 transition-colors">
+                <span class="text-sm font-medium whitespace-nowrap">Artemis</span>
+            </button>
+            <button class="flex shrink-0 items-center justify-center h-9 px-5 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 transition-colors">
+                <span class="text-sm font-medium whitespace-nowrap">James Webb</span>
+            </button>
+            <button class="flex shrink-0 items-center justify-center h-9 px-5 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 transition-colors">
+                <span class="text-sm font-medium whitespace-nowrap">SpaceX</span>
+            </button>
+            <button class="flex shrink-0 items-center justify-center h-9 px-5 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 transition-colors">
+                <span class="text-sm font-medium whitespace-nowrap">Mars</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Feed -->
+    <main class="flex flex-col gap-6 px-4 py-6">
+
+        <!-- Featured Card (Artemis) -->
+        <div class="group relative w-full h-[500px] rounded-[32px] overflow-hidden nebula-glass border border-white/10">
+            <div class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+
+            <!-- Tag -->
+            <div class="absolute top-5 left-5 px-3 py-1 rounded-full bg-starlight-gold text-black text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">
+                Featured Mission
+            </div>
+
+            <!-- Save Button -->
+            <button class="absolute top-5 right-5 flex items-center justify-center w-10 h-10 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-starlight-gold active:scale-90 transition-transform hover:bg-starlight-gold hover:text-black">
+                <span class="material-symbols-outlined">bookmark</span>
+            </button>
+
+            <!-- Content Overlay -->
+            <div class="absolute bottom-0 left-0 w-full p-6 backdrop-blur-[2px]">
+                <h3 class="text-3xl font-bold text-white mb-2 leading-tight font-display">Artemis II Launch Prep</h3>
+                <p class="text-gray-300 text-sm line-clamp-2 mb-4">NASA's first crewed mission to the Moon in over 50 years prepares for launch testing at Kennedy Space Center.</p>
+
+                <div class="flex items-center justify-between text-gray-400 text-xs font-bold uppercase tracking-wider">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">calendar_today</span>
+                        <span>Oct 12</span>
+                        <span class="w-1 h-1 rounded-full bg-gray-500"></span>
+                        <span>4 min read</span>
+                    </div>
+                    <button class="text-starlight-gold hover:text-white transition-colors flex items-center gap-1 group/btn">
+                        Read <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Standard Card 1 (James Webb) -->
+        <div class="group relative w-full aspect-[4/5] rounded-[32px] overflow-hidden nebula-glass border border-white/10">
+            <div class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2022&auto=format&fit=crop');"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+
+            <button class="absolute top-5 right-5 flex items-center justify-center w-10 h-10 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-starlight-gold active:scale-90 transition-transform hover:bg-starlight-gold hover:text-black">
+                <span class="material-symbols-outlined">bookmark_border</span>
+            </button>
+
+            <div class="absolute bottom-0 left-0 w-full p-6">
+                <h3 class="text-2xl font-bold text-white mb-2 leading-tight font-display">New Nebula Captured</h3>
+                <div class="flex items-center gap-2 text-gray-400 text-xs font-bold uppercase tracking-wider">
+                    <span>Oct 10</span>
+                    <span class="w-1 h-1 rounded-full bg-gray-500"></span>
+                    <span>6 min read</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Standard Card 2 (Mars) -->
+        <div class="group relative w-full aspect-[16/10] rounded-[32px] overflow-hidden nebula-glass border border-white/10">
+            <div class="absolute inset-0 w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://images.unsplash.com/photo-1614728853913-1e22ba8633fe?q=80&w=2070&auto=format&fit=crop');"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+
+            <button class="absolute top-5 right-5 flex items-center justify-center w-10 h-10 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-starlight-gold active:scale-90 transition-transform hover:bg-starlight-gold hover:text-black">
+                <span class="material-symbols-outlined">bookmark_border</span>
+            </button>
+
+            <div class="absolute bottom-0 left-0 w-full p-6">
+                <h3 class="text-2xl font-bold text-white mb-1 leading-tight font-display">Mars Sample Return</h3>
+                <div class="flex items-center gap-2 text-gray-400 text-xs font-bold uppercase tracking-wider">
+                    <span>Oct 08</span>
+                    <span class="w-1 h-1 rounded-full bg-gray-500"></span>
+                    <span>5 min read</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

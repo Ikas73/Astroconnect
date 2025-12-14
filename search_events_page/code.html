@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AstroConnect - Search Events</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Design System -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "void-black": "#050505",
+                        "starlight-gold": "#D4AF37",
+                        "nebula-violet": "#4c1d95",
+                        "electric-teal": "#14b8a6",
+                        "glass-surface": "rgba(255, 255, 255, 0.05)",
+                        "glass-border": "rgba(255, 255, 255, 0.1)",
+                        "neon-blue": "#00f3ff",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Space Grotesk", "sans-serif"],
+                    },
+                    boxShadow: {
+                        "glow": "0 0 20px -5px rgba(212, 175, 55, 0.5)",
+                        "neon-glow": "0 0 15px -3px rgba(0, 243, 255, 0.6)",
+                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.5)",
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1');
+
+        body {
+            font-family: "Space Grotesk", sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        }
+
+        .nebula-glass {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nebula-glass::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(76, 29, 149, 0.15), rgba(20, 184, 166, 0.15));
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Neon Icons */
+        .neon-icon {
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-void-black text-white selection:bg-starlight-gold selection:text-black overflow-x-hidden min-h-screen pb-24">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-void-black/80 backdrop-blur-md px-6 pt-8 pb-4 flex items-center justify-between border-b border-white/5">
+        <h1 class="text-3xl font-bold tracking-tight text-white font-display">Discover</h1>
+        <div class="relative group cursor-pointer">
+            <div class="absolute -inset-1 rounded-full bg-starlight-gold/30 blur-sm opacity-50 group-hover:opacity-100 transition duration-500"></div>
+            <a href="../profile_page/code.html" class="relative block size-10 rounded-full bg-cover bg-center border-2 border-starlight-gold/50" style='background-image: url("https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=2662&auto=format&fit=crop");'></a>
+        </div>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="px-6 pt-4 pb-2">
+        <div class="relative flex w-full items-center">
+            <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
+                <span class="material-symbols-outlined text-starlight-gold">search</span>
+            </div>
+            <input class="block w-full rounded-full bg-white/5 border border-white/10 py-3.5 pl-12 pr-4 text-white placeholder-white/40 focus:border-starlight-gold/50 focus:bg-white/10 focus:ring-0 sm:text-base font-body transition-all duration-300" placeholder="Search cosmos or trails..." type="text"/>
+        </div>
+    </div>
+
+    <!-- Filter Chips -->
+    <div class="flex gap-3 px-6 py-4 overflow-x-auto no-scrollbar">
+        <button class="flex h-9 shrink-0 items-center justify-center rounded-full bg-starlight-gold px-5 text-black font-bold text-sm shadow-glow transition-transform active:scale-95">
+            All
+        </button>
+        <button class="flex h-9 shrink-0 items-center justify-center rounded-full bg-white/5 border border-white/10 px-5 text-white/90 font-medium text-sm hover:bg-white/10 transition-colors active:scale-95">
+            Upcoming
+        </button>
+        <button class="flex h-9 shrink-0 items-center justify-center rounded-full bg-white/5 border border-white/10 px-5 text-white/90 font-medium text-sm hover:bg-white/10 transition-colors active:scale-95">
+            Past
+        </button>
+        <button class="flex h-9 shrink-0 items-center justify-center rounded-full bg-white/5 border border-white/10 px-5 text-white/90 font-medium text-sm hover:bg-white/10 transition-colors active:scale-95">
+            Near Me
+        </button>
+        <button class="flex h-9 shrink-0 items-center justify-center rounded-full bg-white/5 border border-white/10 px-5 text-white/90 font-medium text-sm hover:bg-white/10 transition-colors active:scale-95">
+            Eclipses
+        </button>
+    </div>
+
+    <!-- Events List -->
+    <main class="flex flex-col gap-6 px-6 pt-2 pb-8">
+
+        <!-- Card 1: Main Feature -->
+        <a href="../event_detail_page/code.html" class="group relative flex flex-col justify-end overflow-hidden rounded-[32px] aspect-[4/5] shadow-lg border border-white/10">
+            <div class="absolute inset-0 h-full w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style='background-image: url("https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?q=80&w=2013&auto=format&fit=crop");'></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+
+            <div class="relative z-10 p-6 flex flex-col gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center rounded-full bg-electric-teal/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-electric-teal backdrop-blur-md border border-electric-teal/20">
+                        Upcoming
+                    </span>
+                    <span class="inline-flex items-center rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/80 backdrop-blur-md">
+                        <span class="material-symbols-outlined mr-1 text-[14px]">location_on</span>
+                        Joshua Tree, CA
+                    </span>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold leading-tight text-white font-display">Gemini Meteor Shower Hike</h3>
+                    <p class="mt-1 text-sm text-gray-300 font-medium flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-starlight-gold">calendar_today</span>
+                        Dec 14 • 22:00 EST
+                    </p>
+                </div>
+
+                <div class="mt-2 flex items-center justify-between nebula-glass rounded-2xl p-2 pr-2 border border-white/5">
+                    <div class="flex gap-1 ml-2">
+                        <button class="flex h-8 w-8 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-starlight-gold transition-colors">
+                            <span class="material-symbols-outlined text-[20px]">favorite</span>
+                        </button>
+                        <button class="flex h-8 w-8 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-starlight-gold transition-colors">
+                            <span class="material-symbols-outlined text-[20px]">share</span>
+                        </button>
+                    </div>
+                    <button class="flex h-10 items-center justify-center rounded-xl bg-starlight-gold px-6 text-sm font-bold uppercase tracking-wider text-black hover:bg-white transition-colors">
+                        Join
+                    </button>
+                </div>
+            </div>
+        </a>
+
+        <!-- Card 2 -->
+        <div class="group relative flex flex-col justify-end overflow-hidden rounded-[32px] aspect-[4/5] shadow-lg border border-white/10">
+            <div class="absolute inset-0 h-full w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style='background-image: url("https://images.unsplash.com/photo-1532978023637-129d45a61336?q=80&w=2070&auto=format&fit=crop");'></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+
+            <div class="relative z-10 p-6 flex flex-col gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center rounded-full bg-starlight-gold/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-starlight-gold backdrop-blur-md border border-starlight-gold/20">
+                        Popular
+                    </span>
+                    <span class="inline-flex items-center rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/80 backdrop-blur-md">
+                        <span class="material-symbols-outlined mr-1 text-[14px]">location_on</span>
+                        Mt. Rainier, WA
+                    </span>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold leading-tight text-white font-display">Solar Eclipse Viewing</h3>
+                    <p class="mt-1 text-sm text-gray-300 font-medium flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px] text-starlight-gold">calendar_today</span>
+                        Apr 08 • 14:00 PST
+                    </p>
+                </div>
+                <div class="mt-2 flex items-center justify-between nebula-glass rounded-2xl p-2 pr-2 border border-white/5">
+                    <div class="flex gap-1 ml-2">
+                        <button class="flex h-8 w-8 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-starlight-gold transition-colors">
+                            <span class="material-symbols-outlined text-[20px]">favorite</span>
+                        </button>
+                    </div>
+                    <button class="flex h-10 items-center justify-center rounded-xl bg-transparent border border-starlight-gold px-6 text-sm font-bold uppercase tracking-wider text-starlight-gold hover:bg-starlight-gold hover:text-black transition-colors">
+                        Join
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Floating Navigation Bar -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+        <nav class="bg-black/80 backdrop-blur-xl border border-white/10 rounded-full px-8 py-4 shadow-2xl shadow-neon-blue/20 flex items-center gap-8">
+            <!-- Telescope (Home/Feed) -->
+            <a href="../public_home_(guest_feed)/code.html" class="group flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-gray-500 group-hover:text-white transition-all text-3xl">satellite_alt</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-transparent group-hover:bg-white transition-all"></span>
+            </a>
+
+            <!-- Mountain Path (Search/Events) -->
+            <a href="../search_events_page/code.html" class="group flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-neon-blue text-3xl neon-icon transition-all">landscape</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-neon-blue shadow-[0_0_8px_#00f3ff]"></span>
+            </a>
+
+            <!-- Community -->
+            <a href="../community_page/code.html" class="group flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-gray-500 group-hover:text-white transition-all text-3xl">forum</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-transparent group-hover:bg-white transition-all"></span>
+            </a>
+
+            <!-- Profile -->
+            <a href="../profile_page/code.html" class="group flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-gray-500 group-hover:text-white transition-all text-3xl">person</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-transparent group-hover:bg-white transition-all"></span>
+            </a>
+        </nav>
+    </div>
+
+</body>
+</html>

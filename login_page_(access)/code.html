@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AstroConnect Login</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Design System (Shared Config) -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "void-black": "#050505",
+                        "starlight-gold": "#D4AF37",
+                        "nebula-violet": "#4c1d95",
+                        "electric-teal": "#14b8a6",
+                        "glass-surface": "rgba(255, 255, 255, 0.05)",
+                        "glass-border": "rgba(255, 255, 255, 0.1)",
+                        "neon-blue": "#00f3ff",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Space Grotesk", "sans-serif"],
+                    },
+                    boxShadow: {
+                        "glow": "0 0 20px -5px rgba(212, 175, 55, 0.5)",
+                        "neon-glow": "0 0 15px -3px rgba(0, 243, 255, 0.6)",
+                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.5)",
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1');
+
+        body {
+            font-family: "Space Grotesk", sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            /* Subtle texture overlay */
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        }
+
+        /* Nebula Glass Effect */
+        .nebula-glass {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nebula-glass::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(76, 29, 149, 0.15), rgba(20, 184, 166, 0.15));
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Input Glass */
+        .input-glass {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .input-glass:focus-within {
+            border-color: #D4AF37;
+            box-shadow: 0 0 15px -3px rgba(212, 175, 55, 0.3);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        /* Gold Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37, #C5A028);
+            color: #050505;
+            box-shadow: 0 0 20px -5px rgba(212, 175, 55, 0.6);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px -5px rgba(212, 175, 55, 0.8);
+            filter: brightness(1.1);
+        }
+
+        .star-bg {
+            background-image:
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+        }
+    </style>
+</head>
+<body class="relative flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden star-bg selection:bg-starlight-gold selection:text-black">
+
+    <!-- Ambient Glows -->
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
+        <div class="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-nebula-violet/20 blur-[120px] rounded-full animate-float"></div>
+        <div class="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-electric-teal/10 blur-[120px] rounded-full animate-float" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 w-full px-4 py-8 sm:px-6 flex flex-col items-center">
+
+        <!-- Logo -->
+        <div class="mb-8 flex flex-col items-center text-center animate-float" style="animation-duration: 8s;">
+            <div class="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-starlight-gold/10 border border-starlight-gold/30 shadow-glow text-starlight-gold backdrop-blur-sm">
+                <span class="material-symbols-outlined !text-5xl">rocket_launch</span>
+            </div>
+            <h1 class="text-3xl font-bold tracking-[0.2em] text-white mb-2 font-display">ASTROCONNECT</h1>
+            <p class="text-gray-400 text-sm font-normal tracking-wide uppercase opacity-80">Deep Space. High Ground.</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="nebula-glass w-full max-w-[400px] rounded-3xl p-8 relative group">
+
+            <!-- Header -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-white mb-1 font-display">Access Terminal</h2>
+                <p class="text-gray-400 text-sm">Please identify yourself, Explorer.</p>
+            </div>
+
+            <!-- Form -->
+            <form action="../public_home_(guest_feed)/code.html" class="flex flex-col gap-5">
+
+                <!-- Username -->
+                <label class="block">
+                    <span class="sr-only">Explorer ID</span>
+                    <div class="input-glass flex w-full items-center rounded-2xl h-14 px-4 overflow-hidden group/input">
+                        <input class="w-full bg-transparent border-none text-white placeholder-gray-500 focus:ring-0 px-2 text-base h-full font-body" placeholder="Explorer ID" type="text" required />
+                        <span class="material-symbols-outlined text-gray-500 group-focus-within/input:text-starlight-gold transition-colors">person</span>
+                    </div>
+                </label>
+
+                <!-- Password -->
+                <label class="block">
+                    <span class="sr-only">Security Code</span>
+                    <div class="input-glass flex w-full items-center rounded-2xl h-14 px-4 overflow-hidden group/input">
+                        <input class="w-full bg-transparent border-none text-white placeholder-gray-500 focus:ring-0 px-2 text-base h-full font-body" placeholder="Security Code" type="password" required />
+                        <span class="material-symbols-outlined text-gray-500 group-focus-within/input:text-starlight-gold transition-colors">lock</span>
+                    </div>
+                </label>
+
+                <!-- Options -->
+                <div class="flex items-center justify-between text-sm mt-1">
+                    <label class="flex items-center gap-2 cursor-pointer group/check">
+                        <div class="relative flex items-center">
+                            <input class="peer h-4 w-4 rounded border-gray-600 bg-black/40 text-starlight-gold focus:ring-0 focus:ring-offset-0 transition-all checked:border-starlight-gold checked:bg-starlight-gold" type="checkbox"/>
+                        </div>
+                        <span class="text-gray-400 group-hover/check:text-gray-300 transition-colors">Remember Me</span>
+                    </label>
+                    <a class="text-starlight-gold hover:text-white transition-colors font-medium" href="#">Forgot Code?</a>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full h-14 btn-gold rounded-2xl font-bold text-lg flex items-center justify-center gap-2 mt-2 font-display uppercase tracking-wide">
+                    <span>Initiate Launch</span>
+                    <span class="material-symbols-outlined text-xl font-bold">arrow_forward</span>
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="relative py-6">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-white/10"></div>
+                </div>
+                <div class="relative flex justify-center text-xs uppercase tracking-widest">
+                    <span class="bg-black/50 backdrop-blur-md px-3 text-gray-500 rounded-full border border-white/5">Or connect via</span>
+                </div>
+            </div>
+
+            <!-- Social Login -->
+            <div class="grid grid-cols-2 gap-4">
+                <button class="flex items-center justify-center h-12 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all group">
+                    <img alt="Apple" class="h-5 w-5 opacity-70 group-hover:opacity-100 transition-opacity" src="https://upload.wikimedia.org/wikipedia/commons/3/31/Apple_logo_white.svg"/>
+                </button>
+                <button class="flex items-center justify-center h-12 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all group">
+                    <img alt="Google" class="h-5 w-5 opacity-70 group-hover:opacity-100 transition-opacity" src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg"/>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center z-10">
+            <p class="text-gray-400 text-sm">
+                New explorer?
+                <a class="text-starlight-gold font-bold hover:text-white hover:underline decoration-starlight-gold underline-offset-4 transition-all" href="../sign_up_page/code.html">Join the expedition</a>
+            </p>
+        </div>
+
+    </main>
+</body>
+</html>

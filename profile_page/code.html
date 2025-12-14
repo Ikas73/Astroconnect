@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AstroConnect - Profile</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Design System -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "void-black": "#050505",
+                        "starlight-gold": "#D4AF37",
+                        "nebula-violet": "#4c1d95",
+                        "electric-teal": "#14b8a6",
+                        "glass-surface": "rgba(255, 255, 255, 0.05)",
+                        "glass-border": "rgba(255, 255, 255, 0.1)",
+                        "neon-blue": "#00f3ff",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Space Grotesk", "sans-serif"],
+                    },
+                    boxShadow: {
+                        "glow": "0 0 20px -5px rgba(212, 175, 55, 0.5)",
+                        "neon-glow": "0 0 15px -3px rgba(0, 243, 255, 0.6)",
+                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.5)",
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1');
+
+        body {
+            font-family: "Space Grotesk", sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        }
+
+        .nebula-glass {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nebula-glass::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(76, 29, 149, 0.15), rgba(20, 184, 166, 0.15));
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Neon Icons */
+        .neon-icon {
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-void-black text-white font-display antialiased selection:bg-starlight-gold selection:text-black overflow-x-hidden min-h-screen pb-24">
+
+    <!-- Top Actions -->
+    <div class="fixed top-0 left-0 right-0 p-6 flex justify-between items-center z-40 bg-gradient-to-b from-void-black to-transparent">
+        <button class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 hover:bg-white/10 transition-colors">
+            <span class="material-symbols-outlined text-white">settings</span>
+        </button>
+        <button class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 hover:bg-white/10 transition-colors">
+            <span class="material-symbols-outlined text-white">qr_code_scanner</span>
+        </button>
+    </div>
+
+    <!-- Profile Header -->
+    <div class="pt-24 px-6 flex flex-col items-center text-center">
+        <!-- Avatar Ring -->
+        <div class="relative mb-4 group cursor-pointer">
+            <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-starlight-gold to-neon-blue blur opacity-70 group-hover:opacity-100 transition duration-500"></div>
+            <div class="relative w-32 h-32 rounded-full border-4 border-void-black bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=2662&auto=format&fit=crop');"></div>
+            <div class="absolute bottom-1 right-1 w-8 h-8 bg-void-black rounded-full flex items-center justify-center border border-white/10">
+                <span class="material-symbols-outlined text-starlight-gold text-[16px]">edit</span>
+            </div>
+        </div>
+
+        <h1 class="text-2xl font-bold font-display text-white mb-1">Cosmic Traveler</h1>
+        <p class="text-sm text-gray-400 font-medium mb-4">Joined Sept 2023 • Level 7 Explorer</p>
+
+        <!-- Stats -->
+        <div class="flex gap-8 mb-8">
+            <div class="flex flex-col items-center">
+                <span class="text-xl font-bold text-white">24</span>
+                <span class="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Events</span>
+            </div>
+            <div class="flex flex-col items-center">
+                <span class="text-xl font-bold text-white">128</span>
+                <span class="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Following</span>
+            </div>
+            <div class="flex flex-col items-center">
+                <span class="text-xl font-bold text-white">352</span>
+                <span class="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Followers</span>
+            </div>
+        </div>
+
+        <!-- Edit Profile Button -->
+        <button class="px-8 py-2.5 rounded-full border border-white/20 text-white text-sm font-bold uppercase tracking-wider hover:bg-white/10 transition-colors mb-8">
+            Edit Profile
+        </button>
+    </div>
+
+    <!-- Interests / Tags -->
+    <div class="px-6 mb-8">
+        <h3 class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-3">Interests</h3>
+        <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-gray-300">Deep Space</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-gray-300">Astrophotography</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-gray-300">Hiking</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-gray-300">Meteor Showers</span>
+            <button class="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white">
+                <span class="material-symbols-outlined text-[16px]">add</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- My Events Section -->
+    <div class="px-6 mb-6">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-white font-display">Upcoming Missions</h3>
+            <a href="../search_events_page/code.html" class="text-xs text-starlight-gold font-bold uppercase tracking-wider hover:underline">View All</a>
+        </div>
+
+        <!-- Horizontal Scroll -->
+        <div class="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+            <!-- Event Card 1 -->
+            <div class="min-w-[200px] w-[200px] rounded-[24px] overflow-hidden relative aspect-[3/4] group">
+                <img src="https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?q=80&w=1871&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover" alt="Event">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-4 w-full">
+                    <p class="text-xs text-starlight-gold font-bold mb-0.5">Tomorrow</p>
+                    <h4 class="text-white font-bold leading-tight">Lunar Eclipse Hike</h4>
+                </div>
+            </div>
+
+            <!-- Event Card 2 -->
+             <div class="min-w-[200px] w-[200px] rounded-[24px] overflow-hidden relative aspect-[3/4] group">
+                <img src="https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?q=80&w=1887&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover" alt="Event">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-4 w-full">
+                    <p class="text-xs text-starlight-gold font-bold mb-0.5">Oct 24</p>
+                    <h4 class="text-white font-bold leading-tight">Stargazing Camp</h4>
+                </div>
+            </div>
+
+            <!-- Create New Placeholder -->
+            <a href="../create_event_page/code.html" class="min-w-[200px] w-[200px] rounded-[24px] border border-dashed border-white/20 flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition-colors group">
+                <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-starlight-gold group-hover:text-black transition-colors text-gray-400">
+                    <span class="material-symbols-outlined text-[24px]">add</span>
+                </div>
+                <p class="text-sm font-bold text-gray-400">Host Mission</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- Achievements / Badges (Optional but fits gamification) -->
+    <div class="px-6 pb-6">
+        <h3 class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-3">Badges</h3>
+        <div class="nebula-glass rounded-[24px] p-4 flex justify-between items-center border border-white/10">
+            <div class="flex flex-col items-center gap-1 opacity-100">
+                <span class="text-2xl">🔭</span>
+                <span class="text-[10px] font-bold text-gray-300">Spotter</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 opacity-100">
+                <span class="text-2xl">🏔️</span>
+                <span class="text-[10px] font-bold text-gray-300">Climber</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 opacity-50 grayscale">
+                <span class="text-2xl">📸</span>
+                <span class="text-[10px] font-bold text-gray-500">Photog</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 opacity-50 grayscale">
+                <span class="text-2xl">🌌</span>
+                <span class="text-[10px] font-bold text-gray-500">Deep Space</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Floating Navigation Bar -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+        <nav class="bg-black/80 backdrop-blur-xl border border-white/10 rounded-full px-8 py-4 shadow-2xl shadow-neon-blue/20 flex items-center gap-8">
+            <!-- Telescope (Home/Feed) -->
+            <a href="../public_home_(guest_feed)/code.html" class="group flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-gray-500 group-hover:text-white transition-all text-3xl">satellite_alt</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-transparent group-hover:bg-white transition-all"></span>
+            </a>
+
+            <!-- Mountain Path (Search/Events) -->
+            <a href="../search_events_page/code.html" class="group flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-gray-500 group-hover:text-white transition-all text-3xl">landscape</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-transparent group-hover:bg-white transition-all"></span>
+            </a>
+
+            <!-- Community -->
+            <a href="../community_page/code.html" class="group flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-gray-500 group-hover:text-white transition-all text-3xl">forum</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-transparent group-hover:bg-white transition-all"></span>
+            </a>
+
+            <!-- Profile -->
+            <a href="../profile_page/code.html" class="group flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-neon-blue text-3xl neon-icon transition-all">person</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-neon-blue shadow-[0_0_8px_#00f3ff]"></span>
+            </a>
+        </nav>
+    </div>
+
+</body>
+</html>
